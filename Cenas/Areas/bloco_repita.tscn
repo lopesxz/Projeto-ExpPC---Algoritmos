@@ -47,9 +47,7 @@ vertical_alignment = 1
 [node name="Vezes" type="SpinBox" parent="ColorRect/HBox" unique_id=1736452985]
 layout_mode = 2
 size_flags_vertical = 4
-min_value = 1.0
 max_value = 10.0
-value = 2.0
 alignment = 1
 
 [node name="LabelVezes" type="Label" parent="ColorRect/HBox" unique_id=1736452986]
