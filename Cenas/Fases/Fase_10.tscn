@@ -1,14 +1,14 @@
 [gd_scene format=4 uid="uid://ea7mhmupguda"]
 
-[ext_resource type="Texture2D" uid="uid://3umkl53db4xl" path="res://Imagens/sokoban_tilesheet.png" id="2_ifqjl"]
-[ext_resource type="Script" uid="uid://btx0xkruhnh15" path="res://Scripts/objetivo.gd" id="3_e2gny"]
-[ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/byte_(personagem).tscn" id="4_e6668"]
-[ext_resource type="PackedScene" uid="uid://bjcnsbiqoy4o2" path="res://Cenas/Areas/interface_blocos.tscn" id="5_k2asb"]
+[ext_resource type="Texture2D" uid="uid://3umkl53db4xl" path="res://Imagens/sokoban_tilesheet.png" id="1_6arr5"]
+[ext_resource type="Script" uid="uid://btx0xkruhnh15" path="res://Scripts/objetivo.gd" id="2_mrflc"]
+[ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/byte_(personagem).tscn" id="3_84p5o"]
+[ext_resource type="PackedScene" uid="uid://bjcnsbiqoy4o2" path="res://Cenas/Areas/interface_blocos.tscn" id="4_88lj7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gh7na"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o062s"]
-texture = ExtResource("2_ifqjl")
+texture = ExtResource("1_6arr5")
 4:0/0 = 0
 5:0/0 = 0
 6:0/0 = 0
@@ -1545,12 +1545,12 @@ tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Objetivo" type="Area2D" parent="TileMapLayer" unique_id=689093926 groups=["objetivo_group"]]
 position = Vector2(546, 285)
-script = ExtResource("3_e2gny")
+script = ExtResource("2_mrflc")
 
-[node name="Byte (Personagem)" parent="." unique_id=1885214350 instance=ExtResource("4_e6668")]
+[node name="Byte (Personagem)" parent="." unique_id=1885214350 instance=ExtResource("3_84p5o")]
 position = Vector2(95.00003, 542)
 
-[node name="InterfaceBlocos" parent="." unique_id=571148182 instance=ExtResource("5_k2asb")]
+[node name="InterfaceBlocos" parent="." unique_id=571148182 instance=ExtResource("4_88lj7")]
 
 [node name="Control" parent="InterfaceBlocos" index="1" unique_id=1590961223]
 offset_left = 641.0
