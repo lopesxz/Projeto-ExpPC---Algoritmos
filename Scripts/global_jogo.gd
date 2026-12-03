@@ -7,7 +7,10 @@ func proxima_fase() -> void:
 	var objetivo_nodes = get_tree().get_nodes_in_group("objetivo_group")
 
 	if objetivo_nodes.size() > 0:
-		var scene: PackedScene = objetivo_nodes[0].next_scene
+		var scene = objetivo_nodes[0].get("next_scene")
+		if not (scene is PackedScene):
+			push_warning("Objetivo sem next_scene valido (falta o script objetivo.gd?)")
+			scene = null
 		
 		if scene:
 			get_tree().change_scene_to_packed(scene)
