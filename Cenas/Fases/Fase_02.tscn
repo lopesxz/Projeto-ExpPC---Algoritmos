@@ -1689,10 +1689,11 @@ mouse_filter = 0
 
 [node name="DisableLowerUIExceptTurn" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1724582165]
 visible = false
-offset_left = 765.0
-offset_top = 433.0
-offset_right = 1035.0
-offset_bottom = 495.0
+offset_left = 620.0635
+offset_top = 520.2526
+offset_right = 1020.3856
+offset_bottom = 620.6845
+rotation = -0.34906584
 mouse_filter = 0
 
 [node name="DisableLowerAll" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=238731124]
@@ -1704,6 +1705,7 @@ offset_bottom = 645.0
 mouse_filter = 0
 
 [node name="PainelMadeiraTutorial" type="Sprite2D" parent="InterfaceBlocos/Tutorial" unique_id=2012716265]
+visible = false
 position = Vector2(584.875, 301.875)
 scale = Vector2(0.1408826, 0.14461803)
 texture = ExtResource("8_a4hmx")
@@ -1763,7 +1765,7 @@ offset_bottom = 374.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 17
-text = "Selecione o bloco do virar
+text = "Clique na instrução adicionada
 para conseguir utilizar as setas 
 de deslocamento."
 horizontal_alignment = 1

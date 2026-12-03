@@ -117,6 +117,8 @@ func _drop_data(at_position, data):
 
 	var bloco_final = data.duplicate()
 	lista_interna.add_child(bloco_final)
+	if area_montagem:
+		area_montagem.conectar_selecao(bloco_final)
 	if aviso_limite:
 		aviso_limite.visible = false
 	if area_montagem:

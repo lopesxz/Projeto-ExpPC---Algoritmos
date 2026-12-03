@@ -1,6 +1,7 @@
 extends ColorRect
 signal passos_prontos(lista)
 signal comando_adicionado()
+signal bloco_foi_selecionado(bloco)
 
 func adicionar_bloco(bloco):
 	var lista = $ListaBlocos
@@ -14,9 +15,18 @@ func adicionar_bloco(bloco):
 	if bloco and "nome_comando" in bloco:
 		var bloco_final = bloco.duplicate()
 		lista.add_child(bloco_final)
+		conectar_selecao(bloco_final)
 		if aviso_limite:
 			aviso_limite.visible = false
 		comando_adicionado.emit()
+
+# Liga o sinal de seleção do bloco ao sinal da área de montagem
+func conectar_selecao(bloco):
+	if bloco.has_signal("comando_selecionado") and not bloco.comando_selecionado.is_connected(_on_bloco_selecionado):
+		bloco.comando_selecionado.connect(_on_bloco_selecionado.bind(bloco))
+
+func _on_bloco_selecionado(bloco):
+	bloco_foi_selecionado.emit(bloco)
 
 # Conta os blocos da montagem, incluindo os que estão dentro dos blocos REPITA
 func contar_blocos():
