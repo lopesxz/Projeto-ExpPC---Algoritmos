@@ -7,7 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://1qncdp12koca" path="res://Cenas/Fases/Fase_03.tscn" id="3_tcu5t"]
 [ext_resource type="Script" uid="uid://5aygd2c7ejgb" path="res://Scripts/fase_2.gd" id="6_lcxbn"]
 [ext_resource type="Texture2D" uid="uid://2aarwnyfp6h5" path="res://Imagens/Painel Madeira Tutorial.png" id="8_a4hmx"]
+[ext_resource type="Texture2D" uid="uid://ci4g7kknkefas" path="res://Imagens/aberta.png" id="9_rfqio"]
 [ext_resource type="Texture2D" uid="uid://d13rir03pceub" path="res://Imagens/ImagemPróximoMadeira.png" id="9_yjt2h"]
+[ext_resource type="Texture2D" uid="uid://d22trypxr30op" path="res://Imagens/aponta.png" id="10_6mese"]
+[ext_resource type="Texture2D" uid="uid://cfp1w115ehcw2" path="res://Imagens/fechada.png" id="11_6mese"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_stnj5"]
 texture = ExtResource("1_mtjp4")
@@ -1570,6 +1573,236 @@ sources/0 = SubResource("TileSetAtlasSource_stnj5")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rfqio"]
 
+[sub_resource type="Animation" id="Animation_y8nix"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Aponta:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1086, 454.99997)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Aponta:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-3.1415927]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mao:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1219, 407)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Mao:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("9_rfqio")]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Mao:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lpnea"]
+resource_name = "aponta_1"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Aponta:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1086, 454.99997), Vector2(1086, 434), Vector2(1086, 454.99997)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Aponta:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-3.1415927]
+}
+
+[sub_resource type="Animation" id="Animation_6mese"]
+resource_name = "aponta-2"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Aponta:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(981, 222.00002), Vector2(981, 243), Vector2(981, 222.00002)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Aponta:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_bqdff"]
+resource_name = "aponta-3"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Aponta:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1040, 108.00001), Vector2(1040, 129), Vector2(1040, 108.00001)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Aponta:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_30ch7"]
+resource_name = "aponta-4"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Aponta:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(898, 108), Vector2(898, 129), Vector2(898, 108)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Aponta:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_rfqio"]
+resource_name = "arrasta-1"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mao:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6, 1.1333333, 1.5),
+"transitions": PackedFloat32Array(1.0000001, 0.17075527, 1, 2.5491211, 2.5491211),
+"update": 0,
+"values": [Vector2(1219, 407), Vector2(1025.0001, 538), Vector2(1025.0001, 538), Vector2(1025.0001, 346.00006), Vector2(1025.0001, 346.00006)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mao:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.43333334, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("9_rfqio"), ExtResource("11_6mese"), ExtResource("9_rfqio")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mao:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2666667, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bqdff"]
+_data = {
+&"RESET": SubResource("Animation_y8nix"),
+&"aponta-1": SubResource("Animation_lpnea"),
+&"aponta-2": SubResource("Animation_6mese"),
+&"aponta-3": SubResource("Animation_bqdff"),
+&"aponta-4": SubResource("Animation_30ch7"),
+&"arrasta-1": SubResource("Animation_rfqio")
+}
+
 [node name="Node2D" type="Node2D" unique_id=1280097742]
 position = Vector2(-1, 2)
 
@@ -1684,14 +1917,38 @@ metadata/_edit_lock_ = true
 [node name="Tutorial" type="CanvasLayer" parent="InterfaceBlocos" unique_id=928690413]
 script = ExtResource("6_lcxbn")
 
-[node name="DisableTopUI" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1894594224]
+[node name="DisableTrash" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1894594224]
 visible = false
 offset_left = 648.0
 offset_right = 790.0
 offset_bottom = 62.0
 mouse_filter = 0
 
+[node name="DisableSetas" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1893812400]
+visible = false
+offset_left = 994.0
+offset_top = -2.0
+offset_right = 1136.0
+offset_bottom = 60.0
+mouse_filter = 0
+
+[node name="DisableExecutar" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1919770349]
+visible = false
+offset_left = 822.0
+offset_right = 967.0
+offset_bottom = 62.0
+mouse_filter = 0
+
 [node name="DisableLowerUIExceptTurn" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1724582165]
+visible = false
+offset_left = 620.0635
+offset_top = 520.2526
+offset_right = 1020.3856
+offset_bottom = 620.6845
+rotation = -0.34906584
+mouse_filter = 0
+
+[node name="DisableLowerUIExceptTurn2" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=106582075]
 visible = false
 offset_left = 620.0635
 offset_top = 520.2526
@@ -1739,9 +1996,9 @@ offset_bottom = 365.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 17
-text = "O seu trabalho será arrumar a posição
- do bloco VIRAR À DIREITA, para fazer
-o Mauro virar no momento certo."
+text = "O seu trabalho será posicionar o 
+bloco VIRAR À DIREITA para fazer
+o Mauro virar no momento certo!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1803,21 +2060,35 @@ text = "Agora clique para executar o algoritmo."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BotaoProximo" type="Button" parent="InterfaceBlocos/Tutorial" unique_id=1855166102]
-visible = false
-offset_left = 522.0
-offset_top = 366.0
-offset_right = 646.0
-offset_bottom = 424.0
-theme_override_styles/normal = SubResource("StyleBoxEmpty_rfqio")
-metadata/_edit_lock_ = true
-
 [node name="ImagemProximoMadeira" type="Sprite2D" parent="InterfaceBlocos/Tutorial" unique_id=157316711]
 visible = false
 position = Vector2(583.125, 393.8125)
 scale = Vector2(0.051425144, 0.058593765)
 texture = ExtResource("9_yjt2h")
 metadata/_edit_lock_ = true
+
+[node name="BotaoProximo" type="Button" parent="InterfaceBlocos/Tutorial" unique_id=1855166102]
+visible = false
+offset_left = 522.0
+offset_top = 366.0
+offset_right = 645.0
+offset_bottom = 420.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rfqio")
+
+[node name="Mao" type="Sprite2D" parent="InterfaceBlocos/Tutorial" unique_id=274478691]
+visible = false
+position = Vector2(1219, 407)
+scale = Vector2(0.33203125, 0.33203125)
+texture = ExtResource("9_rfqio")
+
+[node name="Aponta" type="Sprite2D" parent="InterfaceBlocos/Tutorial" unique_id=84334168]
+position = Vector2(1086, 454.99997)
+rotation = -3.1415927
+scale = Vector2(0.33203125, 0.33203125)
+texture = ExtResource("10_6mese")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InterfaceBlocos/Tutorial" unique_id=214705105]
+libraries/ = SubResource("AnimationLibrary_bqdff")
 
 [connection signal="comando_adicionado" from="InterfaceBlocos/Control/AreaMontagem" to="InterfaceBlocos/Tutorial" method="_on_area_montagem_comando_adicionado"]
 [connection signal="pressed" from="InterfaceBlocos/Control/AreaMontagem/SetaCima" to="InterfaceBlocos/Tutorial" method="_on_seta_cima_pressed"]
