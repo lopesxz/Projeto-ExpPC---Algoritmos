@@ -1,13 +1,11 @@
 [gd_scene format=4 uid="uid://cw1mvsoxhkh5t"]
 
 [ext_resource type="Texture2D" uid="uid://3umkl53db4xl" path="res://Imagens/sokoban_tilesheet.png" id="1_mtjp4"]
-[ext_resource type="Script" uid="uid://btx0xkruhnh15" path="res://Scripts/objetivo.gd" id="2_0niix"]
 [ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/byte_(personagem).tscn" id="2_ixgj2"]
 [ext_resource type="PackedScene" uid="uid://bjcnsbiqoy4o2" path="res://Cenas/Areas/interface_blocos.tscn" id="3_0niix"]
-[ext_resource type="PackedScene" uid="uid://1qncdp12koca" path="res://Cenas/Fases/Fase_03.tscn" id="3_tcu5t"]
 [ext_resource type="Script" uid="uid://5aygd2c7ejgb" path="res://Scripts/fase_2.gd" id="6_lcxbn"]
-[ext_resource type="Texture2D" uid="uid://d22trypxr30op" path="res://Imagens/aponta.png" id="7_a4hmx"]
 [ext_resource type="Texture2D" uid="uid://2aarwnyfp6h5" path="res://Imagens/Painel Madeira Tutorial.png" id="8_a4hmx"]
+[ext_resource type="Texture2D" uid="uid://d13rir03pceub" path="res://Imagens/ImagemPróximoMadeira.png" id="9_yjt2h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_stnj5"]
 texture = ExtResource("1_mtjp4")
@@ -1568,115 +1566,7 @@ texture = ExtResource("1_mtjp4")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_stnj5")
 
-[sub_resource type="Animation" id="Animation_l2smn"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("InterfaceBlocos/Tutorial/Aponta:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(607.00006, 50.00001)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("InterfaceBlocos/Tutorial/Aponta:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.7679449]
-}
-
-[sub_resource type="Animation" id="Animation_li2s5"]
-resource_name = "aponta_apagartudo"
-length = 1.0666667
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("InterfaceBlocos/Tutorial/Aponta:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.46666667, 1.0333333),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(629, 60.000008), Vector2(648, 60.000008), Vector2(629, 60.000008)]
-}
-
-[sub_resource type="Animation" id="Animation_a4hmx"]
-resource_name = "aponta_deslocamento"
-length = 0.96666664
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("InterfaceBlocos/Tutorial/Aponta:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(-0.20000002, 0.96666664),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1069, 108.00003), Vector2(1069, 108.00003)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("InterfaceBlocos/Tutorial/Aponta:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(-0.2, 0.36666667, 0.93333334),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.7679449, -0.18325958, 0.7679449]
-}
-
-[sub_resource type="Animation" id="Animation_lcxbn"]
-resource_name = "aponta_virar"
-length = 1.4333333
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("InterfaceBlocos/Tutorial/Aponta:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.8, 1.4),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.7679449, -0.38920844, 0.7679449]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("InterfaceBlocos/Tutorial/Aponta:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(903, 610), Vector2(903, 610)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_yjt2h"]
-_data = {
-&"RESET": SubResource("Animation_l2smn"),
-&"aponta_apagartudo": SubResource("Animation_li2s5"),
-&"aponta_deslocamento": SubResource("Animation_a4hmx"),
-&"aponta_virar": SubResource("Animation_lcxbn")
-}
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rfqio"]
 
 [node name="Node2D" type="Node2D" unique_id=1280097742]
 position = Vector2(-1, 2)
@@ -1688,8 +1578,6 @@ tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Objetivo" type="Area2D" parent="TileMapLayer" unique_id=239746301 groups=["objetivo_group"]]
 position = Vector2(547, 463)
-script = ExtResource("2_0niix")
-next_scene = ExtResource("3_tcu5t")
 
 [node name="Byte (Personagem)" parent="." unique_id=1885214350 instance=ExtResource("2_ixgj2")]
 position = Vector2(98, 547)
@@ -1795,28 +1683,48 @@ script = ExtResource("6_lcxbn")
 [node name="DisableTopUI" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1894594224]
 visible = false
 offset_left = 648.0
-offset_right = 1156.0
+offset_right = 727.0
 offset_bottom = 62.0
 mouse_filter = 0
 
-[node name="Aponta" type="Sprite2D" parent="InterfaceBlocos/Tutorial" unique_id=338185564]
+[node name="DisableLowerUIExceptTurn" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1724582165]
 visible = false
-position = Vector2(607.00006, 50.00001)
-rotation = 0.7679449
-scale = Vector2(0.32601547, 0.3160156)
-texture = ExtResource("7_a4hmx")
+offset_left = 765.0
+offset_top = 433.0
+offset_right = 1035.0
+offset_bottom = 495.0
+mouse_filter = 0
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="InterfaceBlocos/Tutorial" unique_id=797870070]
-root_node = NodePath("../../..")
-libraries/ = SubResource("AnimationLibrary_yjt2h")
+[node name="DisableLowerAll" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=238731124]
+visible = false
+offset_left = 643.0
+offset_top = 406.0
+offset_right = 1155.0
+offset_bottom = 645.0
+mouse_filter = 0
 
 [node name="PainelMadeiraTutorial" type="Sprite2D" parent="InterfaceBlocos/Tutorial" unique_id=2012716265]
-visible = false
-position = Vector2(576, 293)
-scale = Vector2(0.13478713, 0.13229166)
+position = Vector2(584.875, 301.875)
+scale = Vector2(0.1408826, 0.14461803)
 texture = ExtResource("8_a4hmx")
 
-[node name="AdicioneLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=825432873]
+[node name="MauroJaSabeLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1146852256]
+visible = false
+offset_left = 392.0
+offset_top = 272.0
+offset_right = 769.0
+offset_bottom = 377.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "Nessa fase, o Mauro já sabe
+a quantidade de vezes que deve
+ avançar, mas não sabe quando virar...
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SeuTrabalhoLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=825432873]
 visible = false
 offset_left = 373.0
 offset_top = 260.0
@@ -1825,29 +1733,89 @@ offset_bottom = 365.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 17
-text = "Novos blocos surgiram!
- Quando precisar, utilize-os para 
-ajudar Mauro a virar
- para os lados."
+text = "O seu trabalho será arrumar a posição
+ do bloco VIRAR À DIREITA, para fazer
+o Mauro virar no momento certo."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DeslocamentoLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1146852256]
+[node name="AdicioneLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=660865788]
 visible = false
 offset_left = 392.0
-offset_top = 265.0
+offset_top = 272.0
 offset_right = 769.0
-offset_bottom = 353.0
+offset_bottom = 377.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 17
-text = "Agora você pode utilizar as setas
- de para deslocar
-blocos selecionados!
+text = "Adicione o bloco de virar à direita
+na área de montagem!
 "
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="SelecioneLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1850610917]
+visible = false
+offset_left = 392.0
+offset_top = 269.0
+offset_right = 769.0
+offset_bottom = 374.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "Selecione o bloco do virar
+para conseguir utilizar as setas 
+de deslocamento."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UtilizeSetasLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=179274944]
+visible = false
+offset_left = 392.0
+offset_top = 269.0
+offset_right = 769.0
+offset_bottom = 374.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "Agora utilize as setas para
+posicionar a instrução
+no lugar certo."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExecuteLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=838995306]
+visible = false
+offset_left = 392.0
+offset_top = 264.0
+offset_right = 769.0
+offset_bottom = 369.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "Agora clique para executar o algoritmo."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotaoProximo" type="Button" parent="InterfaceBlocos/Tutorial" unique_id=1855166102]
+visible = false
+offset_left = 522.0
+offset_top = 366.0
+offset_right = 646.0
+offset_bottom = 424.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rfqio")
+metadata/_edit_lock_ = true
+
+[node name="ImagemProximoMadeira" type="Sprite2D" parent="InterfaceBlocos/Tutorial" unique_id=157316711]
+visible = false
+position = Vector2(583.125, 393.8125)
+scale = Vector2(0.051425144, 0.058593765)
+texture = ExtResource("9_yjt2h")
+metadata/_edit_lock_ = true
+
 [connection signal="comando_adicionado" from="InterfaceBlocos/Control/AreaMontagem" to="InterfaceBlocos/Tutorial" method="_on_area_montagem_comando_adicionado"]
+[connection signal="pressed" from="InterfaceBlocos/Control/AreaMontagem/SetaCima" to="InterfaceBlocos/Tutorial" method="_on_seta_cima_pressed"]
+[connection signal="pressed" from="InterfaceBlocos/Control/AreaMontagem/Executar" to="InterfaceBlocos/Tutorial" method="_on_executar_pressed"]
+[connection signal="pressed" from="InterfaceBlocos/Tutorial/BotaoProximo" to="InterfaceBlocos/Tutorial" method="_on_botao_proximo_pressed"]
 
 [editable path="InterfaceBlocos"]
