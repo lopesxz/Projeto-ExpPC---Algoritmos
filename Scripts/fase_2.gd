@@ -18,6 +18,9 @@ extends CanvasLayer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var mao_aponta: Sprite2D = $Aponta
 @onready var mao_pega: Sprite2D = $Mao
+@onready var disable_lower_ui_montagem: Label = $DisableLowerUIAreaMontagem
+@onready var disable_lower_ui_montagem2: Label = $DisableLowerUIAreaMontagem2
+@onready var disable_lower_except_turn: Label = $DisableLowerUIExceptTurn
 
 var f: int = 0
 var clique_setas: int = 0
@@ -35,6 +38,12 @@ func _ready() -> void:
 	imagem_proximo.visible = true
 	botao_proximo.visible = true
 	mauro_ja_sabe_label.visible = true
+	disable_lower_except_turn.visible = true
+	disable_lower_ui_montagem.visible = true
+	disable_lower_ui_montagem2.visible = true
+	
+	
+	
 	
 	mao_aponta.visible = false
 	mao_pega.visible = false

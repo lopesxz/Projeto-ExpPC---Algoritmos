@@ -1948,13 +1948,19 @@ offset_bottom = 620.6845
 rotation = -0.34906584
 mouse_filter = 0
 
-[node name="DisableLowerUIExceptTurn2" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=106582075]
-visible = false
-offset_left = 620.0635
-offset_top = 520.2526
-offset_right = 1020.3856
-offset_bottom = 620.6845
-rotation = -0.34906584
+[node name="DisableLowerUIAreaMontagem" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=106582075]
+offset_left = 901.0499
+offset_top = 72.00001
+offset_right = 1220.3021
+offset_bottom = 299.4818
+rotation = 1.5707964
+mouse_filter = 0
+
+[node name="DisableLowerUIAreaMontagem2" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=305538551]
+offset_left = 850.0
+offset_top = 67.0
+offset_right = 1087.9501
+offset_bottom = 127.99999
 mouse_filter = 0
 
 [node name="DisableLowerAll" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=238731124]
@@ -1980,7 +1986,7 @@ offset_bottom = 377.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 17
-text = "Nessa fase, o Mauro já sabe
+text = "Nessa fase, o Mauro já sabe 
 a quantidade de vezes que deve
  avançar, mas não sabe quando virar...
 "
@@ -2082,6 +2088,7 @@ scale = Vector2(0.33203125, 0.33203125)
 texture = ExtResource("9_rfqio")
 
 [node name="Aponta" type="Sprite2D" parent="InterfaceBlocos/Tutorial" unique_id=84334168]
+visible = false
 position = Vector2(1086, 454.99997)
 rotation = -3.1415927
 scale = Vector2(0.33203125, 0.33203125)
