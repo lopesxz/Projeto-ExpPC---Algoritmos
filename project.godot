@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="A Jornada de Bito"
+config/name="A Jornada de Mauro"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]

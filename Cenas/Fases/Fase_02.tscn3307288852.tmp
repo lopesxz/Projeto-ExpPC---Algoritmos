@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cw1mvsoxhkh5t"]
 
 [ext_resource type="Texture2D" uid="uid://3umkl53db4xl" path="res://Imagens/sokoban_tilesheet.png" id="1_mtjp4"]
-[ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/byte_(personagem).tscn" id="2_ixgj2"]
+[ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/Mauro.tscn" id="2_ixgj2"]
 [ext_resource type="PackedScene" uid="uid://bjcnsbiqoy4o2" path="res://Cenas/Areas/interface_blocos.tscn" id="3_0niix"]
 [ext_resource type="Script" uid="uid://5aygd2c7ejgb" path="res://Scripts/fase_2.gd" id="6_lcxbn"]
 [ext_resource type="Texture2D" uid="uid://d22trypxr30op" path="res://Imagens/aponta.png" id="7_a4hmx"]
@@ -1694,7 +1694,7 @@ tile_set = SubResource("TileSet_g4v7s")
 [node name="Objetivo" type="Area2D" parent="TileMapLayer" unique_id=239746301 groups=["objetivo_group"]]
 position = Vector2(547, 463)
 
-[node name="Byte (Personagem)" parent="." unique_id=1885214350 instance=ExtResource("2_ixgj2")]
+[node name="Mauro" parent="." unique_id=1885214350 instance=ExtResource("2_ixgj2")]
 position = Vector2(98, 547)
 
 [node name="InterfaceBlocos" parent="." unique_id=571148182 instance=ExtResource("3_0niix")]

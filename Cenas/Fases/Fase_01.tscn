@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://3umkl53db4xl" path="res://Imagens/sokoban_tilesheet.png" id="1_0bfde"]
 [ext_resource type="Script" uid="uid://btx0xkruhnh15" path="res://Scripts/objetivo.gd" id="2_e5lar"]
-[ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/byte_(personagem).tscn" id="2_nqky4"]
+[ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/Mauro.tscn" id="2_nqky4"]
 [ext_resource type="PackedScene" uid="uid://cw1mvsoxhkh5t" path="res://Cenas/Fases/Fase_02.tscn" id="3_1qr8w"]
 [ext_resource type="PackedScene" uid="uid://bjcnsbiqoy4o2" path="res://Cenas/Areas/interface_blocos.tscn" id="3_e5lar"]
 [ext_resource type="Texture2D" uid="uid://2aarwnyfp6h5" path="res://Imagens/Painel Madeira Tutorial.png" id="7_88cpa"]
@@ -1603,7 +1603,7 @@ position = Vector2(222, 156)
 script = ExtResource("2_e5lar")
 next_scene = ExtResource("3_1qr8w")
 
-[node name="Byte (Personagem)" parent="." unique_id=1885214350 instance=ExtResource("2_nqky4")]
+[node name="Mauro" parent="." unique_id=1885214350 instance=ExtResource("2_nqky4")]
 position = Vector2(223.99998, 541)
 
 [node name="InterfaceBlocos" parent="." unique_id=571148182 instance=ExtResource("3_e5lar")]

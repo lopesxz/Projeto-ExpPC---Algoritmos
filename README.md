@@ -1,23 +1,38 @@
-# 🚀 A Jornada de Bito
+# 🚀 A Jornada de Mauro
 
-Tutorado por docentes do grupo de extensão ExpPC da UFPel e desenvolvido na **Godot Engine**, o jogo aborda o ensino básico do conceito de algoritmos por meio da montagem de instruções em blocos. Desenvolvido com foco em crianças do ensino fundamental, "A jornada de Bito" explora a capacidade de raciocínio lógico e a lógica de programação dos utilizadores, que têm o objetivo de libertar o personagem do labirinto em que está preso em cada fase.
+Orientado por docentes do grupo de extensão **ExpPC da UFPel** e desenvolvido na **Godot Engine**, o jogo aborda o ensino básico do conceito de algoritmos por meio da montagem de instruções em blocos. Pensado para crianças do ensino fundamental, "A Jornada de Mauro" estimula o raciocínio lógico e a lógica de programação dos jogadores, que têm como objetivo guiar o Mauro para fora do labirinto em que está preso em cada fase.
 
-A ampla utilização da ferramenta possibilitou que as métricas fossem coletadas e armazenadas em arquivos `.json`, avaliando a curva de aprendizado das crianças através do algoritmo montado e do tempo despendido em cada tentativa e fase. Desta forma, o professor pode analisar o desempenho individual de cada aluno e desenvolver o melhor método de ensino com base nessas informações.
+Durante as partidas, o jogo coleta métricas e as armazena em arquivos `.json`, permitindo avaliar a curva de aprendizado das crianças a partir do algoritmo montado e do tempo gasto em cada tentativa e fase. Dessa forma, o professor pode analisar o desempenho individual de cada aluno e definir o melhor método de ensino com base nessas informações.
 
 ---
 
 ## 🛠️ Tecnologias e Ferramentas Utilizadas
 * **Engine:** Godot 4
 * **Linguagem:** GDScript
-* **Controlo de Versão:** Git & GitHub
+* **Controle de Versão:** Git & GitHub
 * **Assistente de IA (Gemini):** Utilizado como ferramenta colaborativa de apoio ao desenvolvimento, auxílio na estruturação de scripts em GDScript, depuração de lógica e revisão textual da documentação.
 
 ---
 
 ## 📂 Estrutura do Projeto
-O projeto está organizado da seguinte forma para facilitar o desenvolvimento:
 ```text
 res://
-├── Cenas/          # Cenas principais, menus e fases (.tscn)
-├── Scripts/        # Códigos em GDScript (.gd)
-└── Assets/         # Imagens, fontes e recursos visuais (.png)
+├── Cenas/                  # Cenas do jogo (.tscn)
+│   ├── Areas/              # Interface de montagem e blocos de comando (comando, repita)
+│   ├── Fases/              # Tutorial, fases do jogo e a cena do personagem (Mauro.tscn)
+│   └── Menu/               # Menu principal, história, tela de nome, seleção de fases e fonte
+├── Scripts/                # Códigos em GDScript (.gd)
+│   ├── Mauro.gd            # Movimento e lógica do personagem
+│   ├── global_jogo.gd      # Controle global e passagem de fases
+│   ├── GerenciadorLog.gd   # Registro das métricas em JSON
+│   └── ...                 # Scripts das fases, menus e blocos
+├── Imagens/                # Imagens, botões, fundos e tilesheet (.png / .jpg)
+├── SFX/                    # Efeitos sonoros (.wav)
+├── project.godot           # Configuração do projeto Godot
+└── export_presets.cfg      # Predefinições de exportação
+```
+
+---
+
+## 📊 Coleta de Dados
+As métricas de cada jogada são salvas em `user://dados_jogada.json`, na pasta de dados do usuário gerada pela Godot para o projeto.

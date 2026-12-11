@@ -88,7 +88,7 @@ offset_bottom = 402.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_geqtr")
 text = "
 
-O BITO NÃO CONSEGUIU CHEGAR AO SEU DESTINO :("
+O MAURO NÃO CONSEGUIU CHEGAR AO SEU DESTINO :("
 horizontal_alignment = 1
 
 [node name="Reiniciar" type="Button" parent="Control/AreaMontagem/CanvasLayer/AvisoLabel" unique_id=992388206]

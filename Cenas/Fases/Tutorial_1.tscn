@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://211f27srr6cj"]
 
 [ext_resource type="Texture2D" uid="uid://3umkl53db4xl" path="res://Imagens/sokoban_tilesheet.png" id="1_dwk64"]
-[ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/byte_(personagem).tscn" id="2_3ujo1"]
+[ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/Mauro.tscn" id="2_3ujo1"]
 [ext_resource type="Script" uid="uid://btx0xkruhnh15" path="res://Scripts/objetivo.gd" id="2_6857w"]
 [ext_resource type="PackedScene" uid="uid://bjcnsbiqoy4o2" path="res://Cenas/Areas/interface_blocos.tscn" id="3_anyo0"]
 [ext_resource type="PackedScene" uid="uid://cuwas8i23fq4h" path="res://Cenas/Fases/Fase_01.tscn" id="3_fieks"]
@@ -14,7 +14,7 @@
 [sub_resource type="GDScript" id="GDScript_anyo0"]
 script/source = "extends Node2D
 
-@onready var personagem = $\"Byte (Personagem)\"
+@onready var personagem = $\"Mauro\"
 @onready var aviso_label = $CanvasLayer/AvisoLabel
 @onready var sucesso_label = $CanvasLayer/SucessoLabel
 @onready var botao_reiniciar = $CanvasLayer/AvisoLabel/Reiniciar
@@ -1727,7 +1727,7 @@ position = Vector2(286, 225)
 script = ExtResource("2_6857w")
 next_scene = ExtResource("3_fieks")
 
-[node name="Byte (Personagem)" parent="." unique_id=1885214350 instance=ExtResource("2_3ujo1")]
+[node name="Mauro" parent="." unique_id=1885214350 instance=ExtResource("2_3ujo1")]
 position = Vector2(291.99997, 415)
 
 [node name="InterfaceBlocos" parent="." unique_id=571148182 instance=ExtResource("3_anyo0")]

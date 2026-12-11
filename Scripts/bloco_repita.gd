@@ -1,6 +1,6 @@
 extends VBoxContainer
 
-# Bloco "REPITA X VEZES": guarda outros blocos dentro dele e o Byte executa eles X vezes
+# Bloco "REPITA X VEZES": guarda outros blocos dentro dele e o Mauro executa eles X vezes
 @export var texto_do_bloco = "REPITA"
 @export var nome_comando = "REPITA"
 var selecionado = false

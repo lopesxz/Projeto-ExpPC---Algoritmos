@@ -54,7 +54,7 @@ func _on_executar_pressed():
 	var aviso_limite = get_tree().current_scene.find_child("LimiteLabel", true, false)
 	var blocos_para_log = []
 	
-	var personagem = get_tree().current_scene.find_child("Byte (Personagem)", true, false)
+	var personagem = get_tree().current_scene.find_child("Mauro", true, false)
 	if not personagem:
 		personagem = get_tree().get_first_node_in_group("jogador")
 	

@@ -3,8 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://3umkl53db4xl" path="res://Imagens/sokoban_tilesheet.png" id="1_mdtvj"]
 [ext_resource type="Script" uid="uid://dqlc7bri7kmpi" path="res://Scripts/fase_05.gd" id="1_vt210"]
 [ext_resource type="Script" uid="uid://btx0xkruhnh15" path="res://Scripts/objetivo.gd" id="2_6sgu3"]
-[ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/byte_(personagem).tscn" id="3_vt210"]
+[ext_resource type="PackedScene" uid="uid://crdx6sojghgm6" path="res://Cenas/Fases/Mauro.tscn" id="3_vt210"]
 [ext_resource type="PackedScene" uid="uid://bjcnsbiqoy4o2" path="res://Cenas/Areas/interface_blocos.tscn" id="4_7g7nw"]
+[ext_resource type="PackedScene" uid="uid://cnb57qwmonkt7" path="res://Cenas/Fases/Fase_06.tscn" id="4_p224q"]
 [ext_resource type="Texture2D" uid="uid://2aarwnyfp6h5" path="res://Imagens/Painel Madeira Tutorial.png" id="6_7g7nw"]
 [ext_resource type="Texture2D" uid="uid://ci4g7kknkefas" path="res://Imagens/aberta.png" id="6_ocbek"]
 [ext_resource type="Texture2D" uid="uid://d22trypxr30op" path="res://Imagens/aponta.png" id="8_a5v4c"]
@@ -1709,7 +1710,7 @@ _data = {
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ocbek"]
 
-[node name="Node2D" type="Node2D" unique_id=792605036]
+[node name="Node2D2" type="Node2D" unique_id=792605036]
 script = ExtResource("1_vt210")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=679546412]
@@ -1719,8 +1720,9 @@ tile_set = SubResource("TileSet_g4v7s")
 [node name="Objetivo" type="Area2D" parent="TileMapLayer" unique_id=689093926 groups=["objetivo_group"]]
 position = Vector2(94, 285)
 script = ExtResource("2_6sgu3")
+next_scene = ExtResource("4_p224q")
 
-[node name="Byte (Personagem)" parent="." unique_id=1885214350 instance=ExtResource("3_vt210")]
+[node name="Mauro" parent="." unique_id=1885214350 instance=ExtResource("3_vt210")]
 position = Vector2(95, 95)
 
 [node name="InterfaceBlocos" parent="." unique_id=571148182 instance=ExtResource("4_7g7nw")]
