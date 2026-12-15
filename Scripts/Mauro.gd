@@ -156,6 +156,10 @@ func _on_area_montagem_passos_prontos(lista_blocos):
 		await get_tree().create_timer(0.5).timeout
 		retangulo.color = cor_original
 
+	# Se bateu em parede/caixa, a tentativa já foi registrada como erro: não pode contar como sucesso
+	if bloco_com_erro != null:
+		return
+
 	var objetivo = get_tree().current_scene.find_child("Objetivo", true, false)
 
 	if objetivo and position.distance_to(objetivo.global_position) > 10:
