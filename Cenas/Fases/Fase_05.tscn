@@ -69,12 +69,13 @@ func _on_botao_proximo_pressed() -> void:
 		diag3.visible = true
 		
 		# Vamos criar o nosso repita com um \"AVANÇAR\" dentro
-		var repita_custom: VBoxContainer = bloco_repita.duplicate()
-		repita_custom.adicionar_bloco(bloco_avancar.duplicate())
-		repita_custom.setar_vezes(7)
-		
 		area_montagem.apagar_todos_blocos()
-		area_montagem.adicionar_bloco(repita_custom)
+		area_montagem.adicionar_bloco(bloco_repita)
+		
+		# Só dá pra mexer no repita depois que ele entra na cena (antes disso os @onready dele são null)
+		var repita_custom: VBoxContainer = lista_blocos.get_child(-1)
+		repita_custom.adicionar_bloco(bloco_avancar)
+		repita_custom.setar_vezes(7)
 	#elif f == 1:
 	#	diag2.visible = false
 	#	diag3.visible = true
