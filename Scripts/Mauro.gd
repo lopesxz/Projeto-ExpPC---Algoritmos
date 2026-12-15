@@ -18,6 +18,10 @@ func _ready():
 		direcao = Vector2.RIGHT
 	elif "Fase_05" in fase_atual:
 		direcao = Vector2.RIGHT
+	elif "Fase_07" in fase_atual:
+		direcao = Vector2.LEFT
+	elif "Fase_09" in fase_atual:
+		direcao = Vector2.RIGHT
 	else:
 		direcao = Vector2.UP # Valor predefinido para as outras fases
 		
@@ -225,6 +229,10 @@ func _on_botao_reiniciar_pressed():
 	if "Fase_04" in fase_atual:
 		direcao = Vector2.RIGHT
 	elif "Fase_05" in fase_atual:
+		direcao = Vector2.RIGHT
+	elif "Fase_07" in fase_atual:
+		direcao = Vector2.LEFT
+	elif "Fase_09" in fase_atual:
 		direcao = Vector2.RIGHT
 	else: 
 		direcao = Vector2.UP
