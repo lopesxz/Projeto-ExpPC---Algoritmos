@@ -9,7 +9,7 @@ var dados_sessao = {
 	"id_maquina": "", 
 	"id_jogada": 1, 
 	"tempo_total_segundos": 0.0,
-	"quantidade_tentativas": 0,
+	"tentativas_extras": 0,
 	"historico_tentativas": []
 }
 
@@ -76,7 +76,8 @@ func finalizar_tentativa(sucesso: bool) -> void:
 	parar_cronometro()
 	
 	tentativa_atual.tempo_parcial_segundos = snapped(tempo_decorrido_acumulado, 0.01) # Arredonda para 2 casas decimais
-	dados_sessao.quantidade_tentativas += 1
+	if not sucesso:
+		dados_sessao.tentativas_extras += 1
 	dados_sessao.tempo_total_segundos = snapped(dados_sessao.tempo_total_segundos + tentativa_atual.tempo_parcial_segundos, 0.01)
 	
 	# Salva no histórico
@@ -86,7 +87,7 @@ func finalizar_tentativa(sucesso: bool) -> void:
 	# Prepara a próxima tentativa (o cronômetro só reiniciará quando o aluno clicar em Reiniciar)
 	tentativa_atual = {
 		"fase": fase_atual,
-		"tentativa_numero": tentativa_atual.tentativa_numero + 1,
+		"tentativa_numero": 1 if sucesso else tentativa_atual.tentativa_numero + 1,
 		"tempo_parcial_segundos": 0.0,
 		"metricas_botoes": {
 			"apagar_tudo": 0,
