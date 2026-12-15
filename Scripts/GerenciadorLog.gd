@@ -1,6 +1,8 @@
 extends Node
 
-const CAMINHO_LOG = "user://dados_jogada.json"
+# Nome do arquivo: NOME_AAAAMMDD-HHMM_idmaquina_idjogada.json (montado no primeiro salvamento)
+var caminho_log = ""
+var carimbo_inicio = ""
 var fase_atual = ""
 
 
@@ -28,6 +30,10 @@ var tentativa_atual = {
 func _ready() -> void:
 	randomize()
 	dados_sessao.id_jogada = randi() % 90000 + 10000
+	
+	# Guarda a data e hora em que o jogo abriu (usada no nome do arquivo de log)
+	var d = Time.get_datetime_dict_from_system()
+	carimbo_inicio = "%04d%02d%02d-%02d%02d" % [d.year, d.month, d.day, d.hour, d.minute]
 	
 	# Começa a contar o tempo da primeira tentativa assim que o jogo/fase abre!
 	iniciar_cronometro()
@@ -98,10 +104,22 @@ func finalizar_tentativa(sucesso: bool) -> void:
 	}
 	tempo_decorrido_acumulado = 0.0
 
+# Monta o caminho do log: NOME_AAAAMMDD-HHMM_idmaquina_idjogada.json
+func montar_caminho_log() -> String:
+	var nome = str(dados_sessao.nome_crianca).strip_edges().replace(" ", "_").validate_filename()
+	var id_maquina = OS.get_unique_id().replace("{", "").replace("}", "").left(8)
+	if id_maquina == "":
+		id_maquina = "semid"
+	return "user://%s_%s_%s_%s.json" % [nome, carimbo_inicio, id_maquina, str(dados_sessao.id_jogada)]
+
 func salvar_em_disco() -> void:
 	dados_sessao["id_maquina"] = OS.get_unique_id()
 	
-	var arquivo = FileAccess.open(CAMINHO_LOG, FileAccess.WRITE)
+	# Define o nome do arquivo no primeiro salvamento (a criança já digitou o nome) e mantém até o fim da jogada
+	if caminho_log == "":
+		caminho_log = montar_caminho_log()
+	
+	var arquivo = FileAccess.open(caminho_log, FileAccess.WRITE)
 	if arquivo:
 		var json_texto = JSON.stringify(dados_sessao, "\t")
 		arquivo.store_string(json_texto)
