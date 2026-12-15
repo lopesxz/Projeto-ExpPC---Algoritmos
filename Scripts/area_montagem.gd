@@ -20,6 +20,13 @@ func adicionar_bloco(bloco):
 			aviso_limite.visible = false
 		comando_adicionado.emit()
 
+func apagar_todos_blocos():
+	var lista = $ListaBlocos
+	if lista:
+		for bloco in lista.get_children():
+			bloco.queue_free()
+	GlobalJogo.bloco_selecionado = null
+
 # Liga o sinal de seleção do bloco ao sinal da área de montagem
 func conectar_selecao(bloco):
 	if bloco.has_signal("comando_selecionado") and not bloco.comando_selecionado.is_connected(_on_bloco_selecionado):

@@ -12,6 +12,9 @@ signal comando_selecionado
 @onready var corpo = $Corpo
 @onready var lista_interna = $Corpo/ListaInterna
 
+@onready var area_montagem = get_tree().current_scene.find_child("AreaMontagem", true, false)
+@onready var aviso_limite = get_tree().current_scene.find_child("LimiteLabel", true, false)
+
 signal vezes_changed(vezes)
 
 func emitir_vezes_changed(vezes: float):
@@ -38,6 +41,10 @@ func esta_na_montagem():
 func obter_vezes():
 	campo_vezes.apply()
 	return int(campo_vezes.value)
+
+func setar_vezes(vezes: int):
+	if (vezes <= campo_vezes.max_value):
+		campo_vezes.set_value_no_signal(float(vezes))
 
 func get_lista_comandos():
 	var lista_comandos = {
@@ -68,7 +75,7 @@ func _atualizar_corpo():
 	if is_instance_valid(corpo):
 		corpo.visible = obter_blocos().size() > 0
 
-func _get_drag_data(at_position):
+func _get_drag_data(_at_position):
 	# Se ele já está na Área de Montagem, NÃO PODE ser arrastado de novo
 	if esta_na_montagem():
 		return null
@@ -93,21 +100,18 @@ func _get_drag_data(at_position):
 	return self
 
 # Aceita blocos soltos em cima do repita (só quando ele está na Área de Montagem)
-func _can_drop_data(at_position, data):
+func _can_drop_data(_at_position, data):
 	if not esta_na_montagem():
 		return false
 	if data and "nome_comando" in data:
 		return true
 	return false
 
-func _drop_data(at_position, data):
-	var area_montagem = get_tree().current_scene.find_child("AreaMontagem", true, false)
-	var aviso_limite = get_tree().current_scene.find_child("LimiteLabel", true, false)
-
+func adicionar_bloco(bloco):
 	# Não dá pra colocar um repita dentro de outro: ele vai pro fim da montagem
-	if data.nome_comando == "REPITA":
+	if bloco.nome_comando == "REPITA":
 		if area_montagem:
-			area_montagem.adicionar_bloco(data)
+			area_montagem.adicionar_bloco(bloco)
 		return
 
 	if area_montagem and area_montagem.contar_blocos() >= LIMITE_BLOCOS:
@@ -115,7 +119,7 @@ func _drop_data(at_position, data):
 			aviso_limite.visible = true
 		return
 
-	var bloco_final = data.duplicate()
+	var bloco_final = bloco.duplicate()
 	lista_interna.add_child(bloco_final)
 	if area_montagem:
 		area_montagem.conectar_selecao(bloco_final)
@@ -123,6 +127,9 @@ func _drop_data(at_position, data):
 		aviso_limite.visible = false
 	if area_montagem:
 		area_montagem.comando_adicionado.emit()
+
+func _drop_data(_at_position, data):
+	adicionar_bloco(data)
  
 func _gui_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
