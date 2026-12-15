@@ -16,9 +16,16 @@ signal comando_selecionado
 @onready var aviso_limite = get_tree().current_scene.find_child("LimiteLabel", true, false)
 
 signal vezes_changed(vezes)
+signal comando_adicionado(comando)
 
 func emitir_vezes_changed(vezes: float):
 	vezes_changed.emit(int(vezes))
+
+func get_texto_bloco():
+	return texto_do_bloco
+
+func get_nome_comando():
+	return nome_comando
 
 func _ready():
 	campo_vezes.value_changed.connect(emitir_vezes_changed)
@@ -121,12 +128,16 @@ func adicionar_bloco(bloco):
 
 	var bloco_final = bloco.duplicate()
 	lista_interna.add_child(bloco_final)
+	comando_adicionado.emit(bloco.duplicate())
 	if area_montagem:
 		area_montagem.conectar_selecao(bloco_final)
 	if aviso_limite:
 		aviso_limite.visible = false
-	if area_montagem:
-		area_montagem.comando_adicionado.emit()
+	#if area_montagem:
+	#	area_montagem.comando_adicionado.emit()
+
+func apagar_ultimo_bloco():
+	lista_interna.get_child(-1).queue_free()
 
 func _drop_data(_at_position, data):
 	adicionar_bloco(data)

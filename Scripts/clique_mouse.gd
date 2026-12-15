@@ -6,6 +6,12 @@ var selecionado = false
 var cor_original_bloco = Color.WHITE
 signal comando_selecionado
 
+func get_texto_bloco():
+	return texto_do_bloco
+
+func get_nome_comando():
+	return nome_comando
+
 func _ready():
 	$ColorRect/Label.text = texto_do_bloco
 	cor_original_bloco = $ColorRect.color

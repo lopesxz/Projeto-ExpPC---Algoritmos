@@ -27,6 +27,18 @@ func apagar_todos_blocos():
 			bloco.queue_free()
 	GlobalJogo.bloco_selecionado = null
 
+func apagar_ultimo_bloco():
+	var lista = $ListaBlocos
+	if lista:
+		lista.get_child(-1).queue_free()
+	GlobalJogo.bloco_selecionado = null
+
+func get_ultimo_bloco():
+	var lista = $ListaBlocos
+	if lista:
+		return lista.get_child(-1)
+	return null
+
 # Liga o sinal de seleção do bloco ao sinal da área de montagem
 func conectar_selecao(bloco):
 	if bloco.has_signal("comando_selecionado") and not bloco.comando_selecionado.is_connected(_on_bloco_selecionado):

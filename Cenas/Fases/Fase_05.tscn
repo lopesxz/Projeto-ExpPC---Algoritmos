@@ -10,23 +10,29 @@
 [ext_resource type="Texture2D" uid="uid://d22trypxr30op" path="res://Imagens/aponta.png" id="8_a5v4c"]
 [ext_resource type="Texture2D" uid="uid://d13rir03pceub" path="res://Imagens/ImagemPróximoMadeira.png" id="9_a5v4c"]
 [ext_resource type="Texture2D" uid="uid://cfp1w115ehcw2" path="res://Imagens/fechada.png" id="9_p224q"]
+[ext_resource type="Texture2D" uid="uid://dvxyij4622gxu" path="res://Imagens/explosion 4.png" id="11_p224q"]
 
 [sub_resource type="GDScript" id="GDScript_ocbek"]
 script/source = "extends Node2D
 @onready var painel_madeira: Sprite2D = $InterfaceBlocos/Tutorial/PainelMadeiraTutorial
+
 @onready var disable_top_ui: Label = $InterfaceBlocos/Tutorial/DisableTopUI #BLOQUEIO DOS COMANDOS DE CIMA
 @onready var disable_lower_ui_all: Label = $InterfaceBlocos/Tutorial/DisableLowerUIAll
 @onready var disable_lower_ui_except_repita: Label = $InterfaceBlocos/Tutorial/DisableLowerUIExceptRepita
+
 @onready var mao_aponta: Sprite2D = $InterfaceBlocos/Tutorial/Aponta
 @onready var mao: Sprite2D = $InterfaceBlocos/Tutorial/Mao
 @onready var animation_player: AnimationPlayer = $InterfaceBlocos/Tutorial/AnimationPlayer
+@onready var explosion_animation: AnimatedSprite2D = $InterfaceBlocos/Tutorial/Explosion
 
 @onready var diag1: Label = $InterfaceBlocos/Tutorial/Diag1
 @onready var diag2: Label = $InterfaceBlocos/Tutorial/Diag2
 @onready var diag3: Label = $InterfaceBlocos/Tutorial/Diag3
-@onready var adicione_label: Label = $InterfaceBlocos/Tutorial/AdicioneLabel
-@onready var defina_qtd_label: Label = $InterfaceBlocos/Tutorial/DefinaQtdLabel
-@onready var muito_bem_label: Label = $InterfaceBlocos/Tutorial/MuitoBemLabel
+@onready var diag4: Label = $InterfaceBlocos/Tutorial/Diag4
+@onready var diag5: Label = $InterfaceBlocos/Tutorial/Diag5
+@onready var diag6: Label = $InterfaceBlocos/Tutorial/Diag6
+@onready var diag7: Label = $InterfaceBlocos/Tutorial/Diag7
+@onready var diag8: Label = $InterfaceBlocos/Tutorial/Diag8
 
 @onready var botao_proximo: Button = $InterfaceBlocos/Tutorial/BotaoProximo
 @onready var imagem_proximo: Sprite2D = $InterfaceBlocos/Tutorial/ImagemProximoMadeira
@@ -35,10 +41,10 @@ script/source = "extends Node2D
 
 @onready var bloco_avancar: Control = get_tree().current_scene.find_child(\"Avancar\")
 @onready var bloco_repita: VBoxContainer = get_tree().current_scene.find_child(\"Repita\")
+@onready var bloco_virar_direita: Control = get_tree().current_scene.find_child(\"Virar Direita\")
 @onready var area_montagem: ColorRect = get_tree().current_scene.find_child(\"AreaMontagem\")
 
 var f: int = 0
-var repita_vezes:int = 2
 
 func _ready() -> void:
 	f = 0
@@ -47,23 +53,42 @@ func _ready() -> void:
 	for i in range(7):
 		area_montagem.adicionar_bloco(bloco_avancar.duplicate())
 	
+	area_montagem.adicionar_bloco(bloco_virar_direita.duplicate())
+	area_montagem.adicionar_bloco(bloco_avancar.duplicate())
+	area_montagem.adicionar_bloco(bloco_avancar.duplicate())
+	area_montagem.adicionar_bloco(bloco_virar_direita.duplicate())
+	
+	# Desliga a UI
 	disable_top_ui.visible = true
 	disable_lower_ui_all.visible = true 
 	
+	explosion_animation.visible = false
+	
+	# Desliga os outros diálogos que ainda não serão usados
+	diag2.visible = false
+	diag3.visible = false
+	diag4.visible = false
+	diag5.visible = false
+	diag6.visible = false
+	diag7.visible = false
+	diag8.visible = false
+	
+	# Liga painel e diálogo 1
 	painel_madeira.visible = true
 	diag1.visible = true
 	imagem_proximo.visible = true
 	botao_proximo.visible = true
 	
+	# Desliga mãos e reinicia o animation player
 	mao.visible = false
 	mao_aponta.visible = false
-	
 	animation_player.play(\"RESET\")
 
 func _on_botao_proximo_pressed() -> void:
 	if f == 0:
 		diag1.visible = false
 		diag2.visible = true
+		f += 1
 	elif f == 1:
 		diag2.visible = false
 		diag3.visible = true
@@ -76,87 +101,105 @@ func _on_botao_proximo_pressed() -> void:
 		var repita_custom: VBoxContainer = lista_blocos.get_child(-1)
 		repita_custom.adicionar_bloco(bloco_avancar)
 		repita_custom.setar_vezes(7)
-	#elif f == 1:
-	#	diag2.visible = false
-	#	diag3.visible = true
-	#	
-	#	imagem_proximo.visible = false
-	#	botao_proximo.visible = false
-	#	
-	#	# ANIMAÇÃO MAO APONTANDO PRO REPITA = TRUE
-	#	mao.visible = true
-	#	animation_player.play(\"mao-1\")
-	#	
-	#	# Habilita o usuario a clicar nos botoes
-	#	disable_lower_ui_all.visible = false
-	#	disable_lower_ui_except_repita.visible = true
-	#elif f == 5:
-	#	muito_bem_label.visible = false
-	#	
-	#	disable_top_ui.visible = false
-	#	disable_lower_ui_all.visible = false
-	#	disable_lower_ui_except_repita.visible = false
-	#	
-	#	painel_madeira.visible = false
-	#	imagem_proximo.visible = false
-	#	botao_proximo.visible = false
-	
-	f += 1
+		
+		area_montagem.adicionar_bloco(bloco_virar_direita.duplicate())
+		area_montagem.adicionar_bloco(bloco_avancar.duplicate())
+		area_montagem.adicionar_bloco(bloco_avancar.duplicate())
+		area_montagem.adicionar_bloco(bloco_virar_direita.duplicate())
+		
+		explosion_animation.visible = true
+		explosion_animation.play(\"explosion\")
+		await explosion_animation.animation_finished
+		explosion_animation.visible = false
+		
+		f += 1
+	elif f == 2:
+		diag3.visible = false
+		diag4.visible = true
+		
+		mao_aponta.visible = true
+		animation_player.play(\"aponta-1\")
+		
+		f += 1
+	elif f == 3:
+		diag4.visible = false
+		diag5.visible = true
+		
+		botao_proximo.visible = false
+		imagem_proximo.visible = false
+		
+		disable_lower_ui_all.visible = false
+		
+		mao_aponta.visible = false
+		mao.visible = true
+		animation_player.play(\"mao-1\")
 
-
+var repita_jogador: VBoxContainer = null
 func _on_comando_adicionado():
-	pass
-	#if (f > 3):
-	#	return
-	#
-	#if f == 2:
-	#	animation_player.play(\"mao-2\")
-	#	
-	#	diag3.visible = false
-	#	adicione_label.visible = true
-	#	
-	#	botao_proximo.visible = false
-	#	imagem_proximo.visible = false
-	#	
-	#	disable_lower_ui_except_repita.visible = false
-	#if f == 3:
-	#	var repita: Node = null
-	#	
-	#	for bloco in lista_blocos.get_children():
-	#		if bloco.nome_comando == \"REPITA\":
-	#			repita = bloco
-	#	
-	#	if repita == null:
-	#		return
-	#	else:
-	#		repita.vezes_changed.connect(_on_repita_vezes_changed)
-	#	
-	#	mao.visible = false
-	#	mao_aponta.visible = true
-	#	
-	#	animation_player.play(\"aponta-1\")
-	#	
-	#	adicione_label.visible = false
-	#	defina_qtd_label.visible = true
-	#
-	#f += 1
-
+	if f != 3:
+		return
+	
+	var comando: Node = area_montagem.get_ultimo_bloco()
+	
+	if f == 3 and comando.has_method(\"get_nome_comando\") and comando.get_nome_comando() == \"REPITA\":
+		repita_jogador = comando
+		
+		# Pede pra adicionar o AVANÇAR dentro do REPITA
+		diag5.visible = false
+		diag6.visible = true
+		
+		mao.visible = true
+		animation_player.play(\"mao-2\")
+		
+		f += 1
+	else:
+		# Comando errado. Apagamos ele
+		area_montagem.apagar_ultimo_bloco()
+	
 func _on_repita_vezes_changed(vezes: int) -> void:
-	pass
-	#if f == 4 and vezes == 7:
-	#	disable_top_ui.visible = true
-	#	disable_lower_ui_all.visible = true
-	#	
-	#	mao_aponta.visible = false
-	#	animation_player.stop()
-	#	
-	#	defina_qtd_label.visible = false
-	#	muito_bem_label.visible = true
-	#	
-	#	imagem_proximo.visible = true
-	#	botao_proximo.visible = true
-	#	
-	#	f += 1
+	if f == 5 and vezes == 7:
+		disable_top_ui.visible = false
+		disable_lower_ui_all.visible = true
+		
+		diag7.visible = false
+		diag8.visible = true
+		
+		mao_aponta.visible = true
+		animation_player.play(\"aponta-3\")
+		
+		f += 1
+
+# Chamado quando o usuário adiciona um comando dentro do repita
+func _on_repita_comando_adicionado(comando: Node) -> void:
+	if f != 4:
+		return
+	
+	if f == 4 and comando.has_method(\"get_nome_comando\") and comando.get_nome_comando() == \"AVANÇAR\":
+		# Avançar foi adicionado dentro do REPITA.
+		# Agora pedimos pra mudar o número de vezes que o REPITA executa
+		diag6.visible = false
+		diag7.visible = true
+		
+		mao.visible = false
+		mao_aponta.visible = true
+		animation_player.play(\"aponta-2\")
+
+		f += 1
+	else:
+		# Comando errado foi adicionado, excluimos ele
+		repita_jogador.apagar_ultimo_bloco()
+
+
+func _on_executar_pressed() -> void:
+	mao.visible = false
+	mao_aponta.visible = false
+	
+	animation_player.play(\"RESET\")
+	
+	diag8.visible = false
+	painel_madeira.visible = false
+	imagem_proximo.visible = false
+	botao_proximo.visible = false
 "
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gh7na"]
@@ -1756,13 +1799,42 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.3, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(846, 157), Vector2(846, 181.00002), Vector2(846, 157)]
+"values": [Vector2(802, 157), Vector2(802, 181), Vector2(802, 157)]
 }
 
 [sub_resource type="Animation" id="Animation_aqgf2"]
 resource_name = "aponta-1"
-length = 0.8
-loop_mode = 2
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tutorial/Aponta:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1050, 157), Vector2(1050, 181), Vector2(1050, 157)]
+}
+
+[sub_resource type="Animation" id="Animation_p224q"]
+resource_name = "aponta-1"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tutorial/Aponta:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(904.0001, 108.000015), Vector2(904, 132), Vector2(904.0001, 108.000015)]
+}
 
 [sub_resource type="Animation" id="Animation_2s4eu"]
 resource_name = "setinha-1"
@@ -1775,10 +1847,10 @@ tracks/0/path = NodePath("Tutorial/Mao:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.4, 1, 1.5),
+"times": PackedFloat32Array(0, 0.3, 0.4, 0.8000001, 1.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1048, 396.99997), Vector2(899, 578), Vector2(899, 578), Vector2(735, 116.000046), Vector2(735, 116.000046)]
+"values": [Vector2(1048, 396.99997), Vector2(899, 578), Vector2(899, 578), Vector2(803, 375), Vector2(803, 375)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -1787,7 +1859,7 @@ tracks/1/path = NodePath("Tutorial/Mao:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2999203, 1.1666666),
+"times": PackedFloat32Array(0, 0.2999203, 0.9),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
@@ -1799,7 +1871,7 @@ tracks/2/path = NodePath("Tutorial/Mao:texture")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 1.1, 1.1333333),
+"times": PackedFloat32Array(0, 0.33333334, 0.8666667, 0.9),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("6_ocbek"), ExtResource("9_p224q"), ExtResource("9_p224q"), ExtResource("6_ocbek")]
@@ -1816,10 +1888,10 @@ tracks/0/path = NodePath("Tutorial/Mao:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.43333337, 1, 1.5),
+"times": PackedFloat32Array(0, 0.3, 0.43333337, 0.8, 1.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1048, 396.99997), Vector2(899, 462.00006), Vector2(899, 462.00006), Vector2(735, 116.000046), Vector2(735, 116.000046)]
+"values": [Vector2(1048, 396.99997), Vector2(899, 462.00006), Vector2(899, 462.00006), Vector2(770, 375), Vector2(770, 375)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -1828,7 +1900,7 @@ tracks/1/path = NodePath("Tutorial/Mao:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2999203, 1.1666666),
+"times": PackedFloat32Array(0, 0.2999203, 0.93333334),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
@@ -1840,7 +1912,7 @@ tracks/2/path = NodePath("Tutorial/Mao:texture")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 1.1, 1.1333333),
+"times": PackedFloat32Array(0, 0.33333334, 0.86666673, 0.90000004),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("6_ocbek"), ExtResource("9_p224q"), ExtResource("9_p224q"), ExtResource("6_ocbek")]
@@ -1851,11 +1923,473 @@ _data = {
 &"RESET": SubResource("Animation_e8ai8"),
 &"aponta-1": SubResource("Animation_ah2c3"),
 &"aponta-2": SubResource("Animation_aqgf2"),
+&"aponta-3": SubResource("Animation_p224q"),
 &"mao-1": SubResource("Animation_2s4eu"),
 &"mao-2": SubResource("Animation_ocbek")
 }
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ocbek"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbf71"]
+atlas = ExtResource("11_p224q")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rd2h7"]
+atlas = ExtResource("11_p224q")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5245"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kvkj"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdh7a"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2048, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0kni"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2560, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5r3p"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3072, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqu25"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3584, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlm56"]
+atlas = ExtResource("11_p224q")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjrd4"]
+atlas = ExtResource("11_p224q")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ee8c7"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cu42u"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1536, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_af8uo"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2048, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvs2n"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2560, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gk1pb"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3072, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gspmp"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3584, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh748"]
+atlas = ExtResource("11_p224q")
+region = Rect2(0, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h038a"]
+atlas = ExtResource("11_p224q")
+region = Rect2(512, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v21w7"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1024, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hv40r"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1536, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nh5rm"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2048, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rybas"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2560, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyjyx"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3072, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nm3vm"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3584, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmn73"]
+atlas = ExtResource("11_p224q")
+region = Rect2(0, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4dwh"]
+atlas = ExtResource("11_p224q")
+region = Rect2(512, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2tji"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1024, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h273"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1536, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2atdx"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2048, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hbmq"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2560, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdqqq"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3072, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1sk5s"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3584, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6es0"]
+atlas = ExtResource("11_p224q")
+region = Rect2(0, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tc7w8"]
+atlas = ExtResource("11_p224q")
+region = Rect2(512, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6lgc"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1024, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxmba"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1536, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0rec"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2048, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfcxk"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2560, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4irfy"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3072, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2da2"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3584, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npoci"]
+atlas = ExtResource("11_p224q")
+region = Rect2(0, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hv5o"]
+atlas = ExtResource("11_p224q")
+region = Rect2(512, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6623"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1024, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqw4g"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1536, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52hc3"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2048, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_evql3"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2560, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flrjg"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3072, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00uda"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3584, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rs5p"]
+atlas = ExtResource("11_p224q")
+region = Rect2(0, 3072, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xffk"]
+atlas = ExtResource("11_p224q")
+region = Rect2(512, 3072, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10twh"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1024, 3072, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73k0m"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1536, 3072, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xax6m"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2048, 3072, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f7ve"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2560, 3072, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vv5ku"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3072, 3072, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhb4n"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3584, 3072, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btgrp"]
+atlas = ExtResource("11_p224q")
+region = Rect2(0, 3584, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpcwg"]
+atlas = ExtResource("11_p224q")
+region = Rect2(512, 3584, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agdpe"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1024, 3584, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7syev"]
+atlas = ExtResource("11_p224q")
+region = Rect2(1536, 3584, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb8gk"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2048, 3584, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtqn1"]
+atlas = ExtResource("11_p224q")
+region = Rect2(2560, 3584, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btsal"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3072, 3584, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywtv8"]
+atlas = ExtResource("11_p224q")
+region = Rect2(3584, 3584, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bgayw"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbf71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rd2h7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5245")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kvkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdh7a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0kni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5r3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqu25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlm56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjrd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ee8c7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cu42u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_af8uo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvs2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gk1pb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gspmp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oh748")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h038a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v21w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hv40r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nh5rm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rybas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iyjyx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nm3vm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmn73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4dwh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2tji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h273")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2atdx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hbmq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdqqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1sk5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6es0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tc7w8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6lgc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxmba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0rec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfcxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4irfy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2da2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npoci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hv5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6623")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqw4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52hc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_evql3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flrjg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00uda")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rs5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xffk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10twh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73k0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xax6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f7ve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vv5ku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhb4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btgrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpcwg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agdpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7syev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mb8gk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtqn1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btsal")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywtv8")
+}],
+"loop": 0,
+"name": &"explosion",
+"speed": 50.0
+}]
 
 [node name="Node2D2" type="Node2D" unique_id=792605036]
 script = SubResource("GDScript_ocbek")
@@ -1918,7 +2452,6 @@ offset_bottom = 192.0
 [node name="Tutorial" type="CanvasLayer" parent="InterfaceBlocos" unique_id=1726652705]
 
 [node name="Mao" type="Sprite2D" parent="InterfaceBlocos/Tutorial" unique_id=265360451]
-visible = false
 position = Vector2(892, 409.00003)
 scale = Vector2(0.33203125, 0.33203125)
 texture = ExtResource("6_ocbek")
@@ -1985,8 +2518,8 @@ offset_bottom = 351.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 18
-text = "Mas existe uma forma mais fácil de fazer
-isso!"
+text = "Mas existe uma forma mais
+fácil de fazer isso!"
 horizontal_alignment = 1
 
 [node name="Diag3" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=667270731]
@@ -1998,12 +2531,27 @@ offset_bottom = 351.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 18
-text = "Com o comando \"REPITA\", você consegue
-executar comandos mais de uma vez sem
-precisar adicionar eles de novo!"
+text = "Usando o \"REPITA\", o Mauro executa os 
+comandos dentro dele, quantas vezes
+você precisar!"
 horizontal_alignment = 1
 
-[node name="AdicioneLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=946614977]
+[node name="Diag4" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=946614977]
+visible = false
+offset_left = 214.95999
+offset_top = 256.0
+offset_right = 611.95996
+offset_bottom = 369.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Esse REPITA aqui vai executar 7
+vezes o comando AVANÇAR. Ele faz
+exatamente a mesma que os 7 blocos
+mostrados antes!"
+horizontal_alignment = 1
+
+[node name="Diag5" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=672041045]
 visible = false
 offset_left = 214.95999
 offset_top = 267.0
@@ -2012,11 +2560,12 @@ offset_bottom = 351.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 18
-text = "Agora adicione, dentro dele,
-o bloco que você quer executar."
+text = "Agora, vamos terminar o algoritmo!
+Arraste um comando REPITA para a
+área de montagem."
 horizontal_alignment = 1
 
-[node name="DefinaQtdLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1671335068]
+[node name="Diag6" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=365208640]
 visible = false
 offset_left = 214.95999
 offset_top = 267.0
@@ -2025,40 +2574,63 @@ offset_bottom = 351.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 18
-text = "Agora defina a quantidade de vezes
-que os blocos serão executados.."
+text = "Adicione um comando de 
+AVANÇAR dentro do REPITA."
 horizontal_alignment = 1
 
-[node name="MuitoBemLabel" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1316222293]
+[node name="Diag7" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=924958951]
 visible = false
-offset_left = 249.95999
-offset_top = 255.0
-offset_right = 607.95996
-offset_bottom = 360.0
+offset_left = 214.95999
+offset_top = 267.0
+offset_right = 611.95996
+offset_bottom = 351.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 17
-text = "Muito bem!
-Agora tente concluir o algoritmo
-completando com os outros blocos
-Dica: Tente usar o repita mais uma vez..."
+theme_override_font_sizes/font_size = 18
+text = "Ótimo! Agora configure quantas
+vezes o Mauro deve executar
+o AVANÇAR."
+horizontal_alignment = 1
+
+[node name="Diag8" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=1354541114]
+visible = false
+offset_left = 214.95999
+offset_top = 267.0
+offset_right = 611.95996
+offset_bottom = 351.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Muito bem!!
+Agora, execute seu algoritmo."
 horizontal_alignment = 1
 
 [node name="ImagemProximoMadeira" type="Sprite2D" parent="InterfaceBlocos/Tutorial" unique_id=1588476081]
-position = Vector2(427.08502, 393.8125)
+position = Vector2(427.08502, 406.8125)
 scale = Vector2(0.051425144, 0.058593765)
 texture = ExtResource("9_a5v4c")
 metadata/_edit_lock_ = true
 
 [node name="BotaoProximo" type="Button" parent="InterfaceBlocos/Tutorial" unique_id=1707248981]
 offset_left = 365.96
-offset_top = 366.0
+offset_top = 378.0
 offset_right = 489.96
-offset_bottom = 424.0
+offset_bottom = 436.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ocbek")
 metadata/_edit_lock_ = true
 
+[node name="Explosion" type="AnimatedSprite2D" parent="InterfaceBlocos/Tutorial" unique_id=619709410]
+position = Vector2(798.00006, 146.00003)
+scale = Vector2(1.68, 1.68)
+sprite_frames = SubResource("SpriteFrames_bgayw")
+animation = &"explosion"
+frame = 63
+frame_progress = 1.0
+
 [connection signal="comando_adicionado" from="InterfaceBlocos/Control/AreaMontagem" to="." method="_on_comando_adicionado"]
+[connection signal="pressed" from="InterfaceBlocos/Control/AreaMontagem/Executar" to="." method="_on_executar_pressed"]
+[connection signal="comando_adicionado" from="InterfaceBlocos/Control/AreaEstoque/Repita" to="." method="_on_repita_comando_adicionado"]
+[connection signal="vezes_changed" from="InterfaceBlocos/Control/AreaEstoque/Repita" to="." method="_on_repita_vezes_changed"]
 [connection signal="pressed" from="InterfaceBlocos/Tutorial/BotaoProximo" to="." method="_on_botao_proximo_pressed"]
 
 [editable path="InterfaceBlocos"]
