@@ -2609,7 +2609,6 @@ horizontal_alignment = 1
 position = Vector2(427.08502, 406.8125)
 scale = Vector2(0.051425144, 0.058593765)
 texture = ExtResource("9_a5v4c")
-metadata/_edit_lock_ = true
 
 [node name="BotaoProximo" type="Button" parent="InterfaceBlocos/Tutorial" unique_id=1707248981]
 offset_left = 365.96
@@ -2617,7 +2616,6 @@ offset_top = 378.0
 offset_right = 489.96
 offset_bottom = 436.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ocbek")
-metadata/_edit_lock_ = true
 
 [node name="Explosion" type="AnimatedSprite2D" parent="InterfaceBlocos/Tutorial" unique_id=619709410]
 position = Vector2(798.00006, 146.00003)
@@ -2626,6 +2624,7 @@ sprite_frames = SubResource("SpriteFrames_bgayw")
 animation = &"explosion"
 frame = 63
 frame_progress = 1.0
+metadata/_edit_lock_ = true
 
 [connection signal="comando_adicionado" from="InterfaceBlocos/Control/AreaMontagem" to="." method="_on_comando_adicionado"]
 [connection signal="pressed" from="InterfaceBlocos/Control/AreaMontagem/Executar" to="." method="_on_executar_pressed"]

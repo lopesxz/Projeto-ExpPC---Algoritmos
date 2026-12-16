@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="A Jornada de Mauro"
+run/main_scene="uid://dh6dbpeeevup6"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]
