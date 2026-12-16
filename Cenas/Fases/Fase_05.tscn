@@ -2532,7 +2532,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 18
 text = "Usando o \"REPITA\", o Mauro executa os 
-comandos dentro dele, quantas vezes
+comandos dentro dele quantas vezes
 você precisar!"
 horizontal_alignment = 1
 
@@ -2547,8 +2547,8 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 18
 text = "Esse REPITA aqui vai executar 7
 vezes o comando AVANÇAR. Ele faz
-exatamente a mesma que os 7 blocos
-mostrados antes!"
+exatamente a mesma coisa que os
+ 7 blocos mostrados antes!"
 horizontal_alignment = 1
 
 [node name="Diag5" type="Label" parent="InterfaceBlocos/Tutorial" unique_id=672041045]
