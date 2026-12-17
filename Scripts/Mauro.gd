@@ -97,13 +97,13 @@ func play_bump_animation(point: Vector2):
 # --------------------------------------------------------------------
 # FUNÇÃO PRA MEXER NA SETINHA DO TECLADO --> TIRAR APÓS A FINALIZAÇÃO!!!!
 # --------------------------------------------------------------------
-func _input(event):
-	if event.is_action_pressed("ui_up"):
-		avancar()
-	elif event.is_action_pressed("ui_right"):
-		virar_direita()
-	elif event.is_action_pressed("ui_left"):
-		virar_esquerda()
+#func _input(event):
+#	if event.is_action_pressed("ui_up"):
+#		avancar()
+#	elif event.is_action_pressed("ui_right"):
+#		virar_direita()
+#	elif event.is_action_pressed("ui_left"):
+#		virar_esquerda()
 # --------------------------------------------------------------------
 
 func _on_area_montagem_passos_prontos(lista_blocos):
