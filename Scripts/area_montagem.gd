@@ -7,14 +7,16 @@ func adicionar_bloco(bloco):
 	var lista = $ListaBlocos
 	var aviso_limite = get_tree().current_scene.find_child("LimiteLabel", true, false)
 	
-	if contar_blocos() >= 14:
-		if aviso_limite:
-			aviso_limite.visible = true
-		return
-
 	if bloco and "nome_comando" in bloco:
 		var bloco_final = bloco.duplicate()
 		lista.add_child(bloco_final)
+		# Coloca o bloco e confere se tudo ainda cabe na tela. Se não couber, desfaz.
+		if not cabe_na_area():
+			lista.remove_child(bloco_final)
+			bloco_final.queue_free()
+			if aviso_limite:
+				aviso_limite.visible = true
+			return
 		conectar_selecao(bloco_final)
 		if aviso_limite:
 			aviso_limite.visible = false
@@ -58,6 +60,47 @@ func contar_blocos():
 			total += bloco.obter_blocos().size()
 	return total
 
+# ---------------------------------------------------------------------------
+# LIMITE POR ESPAÇO
+# Em vez de limitar pela QUANTIDADE de blocos, simula o jeito que o ListaBlocos
+# (VFlowContainer) organiza os blocos em colunas, usando o tamanho real de cada
+# um (o REPITA cresce com os blocos de dentro). Se alguma coluna passar da parte
+# visível da Área de Montagem, não cabe. Vale para qualquer fase, sem número fixo.
+# ---------------------------------------------------------------------------
+const MARGEM_DIREITA = 8 # folga entre a última coluna e a borda da área
+
+func cabe_na_area() -> bool:
+	var lista: Container = $ListaBlocos
+	var sep_vertical = lista.get_theme_constant("v_separation")
+	var sep_horizontal = lista.get_theme_constant("h_separation")
+	var altura_max = lista.size.y
+	# A área corta (clip) o que passa da borda, então o limite é a borda visível
+	var largura_max = size.x - lista.position.x - MARGEM_DIREITA
+
+	var y = 0.0
+	var largura_coluna = 0.0
+	var x_coluna = 0.0
+	var tem_bloco_na_coluna = false
+
+	for bloco in lista.get_children():
+		if not bloco is Control or bloco.is_queued_for_deletion() or not bloco.visible:
+			continue
+		var tamanho = bloco.get_combined_minimum_size()
+		# Um bloco sozinho mais alto que a área nunca vai caber
+		if tamanho.y > altura_max:
+			return false
+		# Mesma regra do VFlowContainer: se não cabe na coluna, vai pra próxima
+		if tem_bloco_na_coluna and y + tamanho.y > altura_max:
+			x_coluna += largura_coluna + sep_horizontal
+			y = 0.0
+			largura_coluna = 0.0
+		y += tamanho.y + sep_vertical
+		largura_coluna = max(largura_coluna, tamanho.x)
+		tem_bloco_na_coluna = true
+		if x_coluna + largura_coluna > largura_max:
+			return false
+	return true
+
 # 1. Garante que só aceita blocos válidos do estoque (mata o clique fantasma)
 func _can_drop_data(at_position, data):
 	# print("can_drop_data -- area montagem")
@@ -92,7 +135,7 @@ func _on_executar_pressed():
 		elif "nome_comando" in bloco:
 			blocos_para_log.append(bloco.nome_comando)
 		
-	if lista_blocos.size() > 14:
+	if not cabe_na_area():
 		if aviso_limite:
 			aviso_limite.visible = true
 			aviso_limite.add_theme_color_override("font_color", Color.WHITE)
@@ -138,6 +181,11 @@ func _on_seta_cima_pressed():
 			var indice_atual = bloco.get_index()
 			if indice_atual > 0:
 				lista.move_child(bloco, indice_atual - 1)
+				# Trocar a ordem muda as colunas; se passar da tela, desfaz
+				if not cabe_na_area():
+					lista.move_child(bloco, indice_atual)
+					_mostrar_aviso_limite()
+					return
 				GerenciadorLog.registrar_clique_botao("cima")
 	else:
 		var aviso_selecione = get_tree().current_scene.find_child("SelecioneLabel", true, false)
@@ -154,6 +202,10 @@ func _on_seta_baixo_pressed():
 			var total_filhos = lista.get_child_count()
 			if indice_atual < total_filhos - 1:
 				lista.move_child(bloco, indice_atual + 1)
+				if not cabe_na_area():
+					lista.move_child(bloco, indice_atual)
+					_mostrar_aviso_limite()
+					return
 				GerenciadorLog.registrar_clique_botao("baixo")
 
 func _on_botao_sim_pressed():
@@ -176,3 +228,8 @@ func _on_botao_nao_pressed():
 	var painel_confirmacao = get_tree().current_scene.find_child("ConfirmacaoApagar", true, false)
 	if painel_confirmacao:
 		painel_confirmacao.visible = false
+
+func _mostrar_aviso_limite():
+	var aviso_limite = get_tree().current_scene.find_child("LimiteLabel", true, false)
+	if aviso_limite:
+		aviso_limite.visible = true

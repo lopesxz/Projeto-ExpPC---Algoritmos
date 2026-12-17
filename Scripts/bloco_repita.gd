@@ -4,7 +4,6 @@ extends VBoxContainer
 @export var texto_do_bloco = "REPITA"
 @export var nome_comando = "REPITA"
 var selecionado = false
-const LIMITE_BLOCOS = 14
 signal comando_selecionado
 
 @onready var cabecalho = $ColorRect
@@ -121,13 +120,15 @@ func adicionar_bloco(bloco):
 			area_montagem.adicionar_bloco(bloco)
 		return
 
-	if area_montagem and area_montagem.contar_blocos() >= LIMITE_BLOCOS:
+	var bloco_final = bloco.duplicate()
+	lista_interna.add_child(bloco_final)
+	# O repita cresce com o bloco novo; se a montagem passar da tela, desfaz
+	if area_montagem and not area_montagem.cabe_na_area():
+		lista_interna.remove_child(bloco_final)
+		bloco_final.queue_free()
 		if aviso_limite:
 			aviso_limite.visible = true
 		return
-
-	var bloco_final = bloco.duplicate()
-	lista_interna.add_child(bloco_final)
 	comando_adicionado.emit(bloco.duplicate())
 	if area_montagem:
 		area_montagem.conectar_selecao(bloco_final)
