@@ -1860,6 +1860,20 @@ offset_right = 1156.0
 offset_bottom = 62.0
 mouse_filter = 0
 
+[node name="DisableLowerUI" type="Label" parent="Tutorial" unique_id=555189804]
+offset_left = 648.0
+offset_top = 402.0
+offset_right = 1156.0
+offset_bottom = 646.0
+mouse_filter = 0
+
+[node name="DisableEntireLeftPanel" type="Label" parent="Tutorial" unique_id=2097615571]
+visible = false
+offset_left = 648.0
+offset_right = 1156.0
+offset_bottom = 647.0
+mouse_filter = 0
+
 [connection signal="comando_adicionado" from="InterfaceBlocos/Control/AreaMontagem" to="Tutorial" method="_on_area_montagem_comando_adicionado"]
 [connection signal="pressed" from="InterfaceBlocos/Control/AreaMontagem/Apagar1" to="Tutorial" method="_on_apagar_1_pressed"]
 [connection signal="pressed" from="InterfaceBlocos/Control/AreaMontagem/Executar" to="Tutorial" method="_on_executar_pressed"]
