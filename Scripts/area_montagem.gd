@@ -104,14 +104,20 @@ func cabe_na_area() -> bool:
 # 1. Garante que só aceita blocos válidos do estoque (mata o clique fantasma)
 func _can_drop_data(at_position, data):
 	# print("can_drop_data -- area montagem")
+	if GlobalJogo.executando: # Mauro andando: não aceita blocos
+		return false
 	if data and "nome_comando" in data:
 		return true
 	return false
 
 func _drop_data(at_position, data):
+	if GlobalJogo.executando: # Mauro andando: não mexe na montagem
+		return
 	adicionar_bloco(data)
 
 func _on_executar_pressed():
+	if GlobalJogo.executando: # Mauro andando: não mexe na montagem
+		return
 	var lista_blocos = []
 	var aviso_limite = get_tree().current_scene.find_child("LimiteLabel", true, false)
 	var blocos_para_log = []
@@ -152,6 +158,8 @@ func _on_executar_pressed():
 			personagem._on_area_montagem_passos_prontos(lista_blocos)
 
 func _on_apagar_1_pressed():
+	if GlobalJogo.executando: # Mauro andando: não mexe na montagem
+		return
 	var aviso_selecione = get_tree().current_scene.find_child("SelecioneLabel", true, false)
 	if GlobalJogo.bloco_selecionado and is_instance_valid(GlobalJogo.bloco_selecionado):
 		aviso_selecione.visible = false
@@ -168,12 +176,16 @@ func _on_apagar_1_pressed():
 		aviso_limite.visible = false
 		
 func _on_apagar_todos_pressed():
+	if GlobalJogo.executando: # Mauro andando: não mexe na montagem
+		return
 	var painel_confirmacao = get_tree().current_scene.find_child("ConfirmacaoApagar", true, false)
 	if painel_confirmacao:
 		painel_confirmacao.visible = true
 	GerenciadorLog.registrar_clique_botao("apagar_tudo")
 
 func _on_seta_cima_pressed():
+	if GlobalJogo.executando: # Mauro andando: não mexe na montagem
+		return
 	if GlobalJogo.bloco_selecionado and is_instance_valid(GlobalJogo.bloco_selecionado):
 		var bloco = GlobalJogo.bloco_selecionado
 		var lista = bloco.get_parent()
@@ -194,6 +206,8 @@ func _on_seta_cima_pressed():
 		aviso_selecione.visible = false
 
 func _on_seta_baixo_pressed():
+	if GlobalJogo.executando: # Mauro andando: não mexe na montagem
+		return
 	if GlobalJogo.bloco_selecionado and is_instance_valid(GlobalJogo.bloco_selecionado):
 		var bloco = GlobalJogo.bloco_selecionado
 		var lista = bloco.get_parent()
@@ -209,6 +223,8 @@ func _on_seta_baixo_pressed():
 				GerenciadorLog.registrar_clique_botao("baixo")
 
 func _on_botao_sim_pressed():
+	if GlobalJogo.executando: # Mauro andando: não mexe na montagem
+		return
 	var lista = get_tree().current_scene.find_child("ListaBlocos", true, false)
 	if lista:
 		for bloco in lista.get_children():

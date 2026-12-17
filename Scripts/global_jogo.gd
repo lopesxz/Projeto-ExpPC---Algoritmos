@@ -2,6 +2,14 @@ extends Node
 
 var bloco_selecionado = null
 
+# Fica true enquanto o Mauro está executando o algoritmo (andando).
+# Nesse tempo a Área de Montagem não pode ser alterada.
+signal execucao_mudou(executando)
+var executando = false:
+	set(valor):
+		executando = valor
+		execucao_mudou.emit(valor)
+
 # Função para avançar automaticamente para a fase seguinte
 func proxima_fase() -> void:
 	var objetivo_nodes = get_tree().get_nodes_in_group("objetivo_group")

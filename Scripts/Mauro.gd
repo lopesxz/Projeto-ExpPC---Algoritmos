@@ -26,6 +26,7 @@ func _ready():
 		direcao = Vector2.UP # Valor predefinido para as outras fases
 		
 	posicao_inicial = position
+	GlobalJogo.executando = false # garante que a fase começa destravada
 	sprite.region_enabled = true
 	atualizar_sprite()
 	
@@ -111,6 +112,9 @@ func _on_area_montagem_passos_prontos(lista_blocos):
 		var nome_fase = cena_atual.scene_file_path.get_file().get_basename()
 		GerenciadorLog.fase_atual = nome_fase
 
+	# Trava a Área de Montagem enquanto o Mauro anda
+	GlobalJogo.executando = true
+
 	for item in lista_blocos:
 		var comando = ""
 		var retangulo = null
@@ -155,6 +159,9 @@ func _on_area_montagem_passos_prontos(lista_blocos):
 
 		await get_tree().create_timer(0.5).timeout
 		retangulo.color = cor_original
+
+	# Terminou de andar (chegou, parou ou bateu): destrava a Área de Montagem
+	GlobalJogo.executando = false
 
 	# Se bateu em parede/caixa, a tentativa já foi registrada como erro: não pode contar como sucesso
 	if bloco_com_erro != null:

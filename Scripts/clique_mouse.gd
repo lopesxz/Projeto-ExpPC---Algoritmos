@@ -71,7 +71,8 @@ func _get_drag_data(at_position):
 func _gui_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		# Se ele está na Área de Montagem, ele interage com a seleção
-		if _esta_na_montagem():
+		# (menos enquanto o Mauro anda, para não trocar a cor do bloco em execução)
+		if _esta_na_montagem() and not GlobalJogo.executando:
 
 			# SE JÁ ESTÁ SELECIONADO: Clicar de novo desmarca ele (Toggle)
 			if selecionado:

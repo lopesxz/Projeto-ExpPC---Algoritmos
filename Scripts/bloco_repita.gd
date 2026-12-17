@@ -56,6 +56,9 @@ func _ready():
 	campo_vezes.set_drag_forwarding(Callable(), _can_drop_data, _drop_data)
 	campo_vezes.get_line_edit().set_drag_forwarding(Callable(), _can_drop_data, _drop_data)
 
+	# Enquanto o Mauro anda, as setinhas do número ficam travadas
+	GlobalJogo.execucao_mudou.connect(_on_execucao_mudou)
+
 	if not lista_interna.child_order_changed.is_connected(_atualizar_corpo):
 		lista_interna.child_order_changed.connect(_atualizar_corpo)
 	_atualizar_corpo()
@@ -126,7 +129,7 @@ func _get_drag_data(_at_position):
 
 # Aceita blocos soltos em cima do repita (só quando ele está na Área de Montagem)
 func _can_drop_data(_at_position, data):
-	if not esta_na_montagem():
+	if not esta_na_montagem() or GlobalJogo.executando:
 		return false
 	if data and "nome_comando" in data:
 		return true
@@ -164,7 +167,7 @@ func _drop_data(_at_position, data):
  
 func _gui_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if not esta_na_montagem():
+		if not esta_na_montagem() or GlobalJogo.executando:
 			return
 
 		# SE JÁ ESTÁ SELECIONADO: Clicar de novo desmarca ele (Toggle)
@@ -196,3 +199,10 @@ func desmarcar():
 	selecionado = false
 	cabecalho.self_modulate = Color(1, 1, 1)
 	corpo.self_modulate = Color(1, 1, 1)
+
+# Trava/destrava as setinhas do número enquanto o Mauro anda
+func _on_execucao_mudou(executando):
+	if executando or not esta_na_montagem():
+		campo_vezes.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	else:
+		campo_vezes.mouse_filter = Control.MOUSE_FILTER_STOP
