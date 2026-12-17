@@ -27,6 +27,18 @@ func get_nome_comando():
 	return nome_comando
 
 func _ready():
+	var line_edit = campo_vezes.get_line_edit()
+	
+	# Mantenha como true para as setas continuarem ativas
+	line_edit.editable = true
+	# Impede clicar na caixa de texto com o mouse
+	line_edit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Impede focar com Tab ou setas do teclado
+	campo_vezes.focus_mode = Control.FOCUS_NONE
+	line_edit.focus_mode = Control.FOCUS_NONE
+	# Garante que não apareça o cursor de texto
+	line_edit.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	
 	campo_vezes.value_changed.connect(emitir_vezes_changed)
 	
 	# O cabeçalho tem que caber o texto e o número, mas nunca fica menor que os outros blocos
