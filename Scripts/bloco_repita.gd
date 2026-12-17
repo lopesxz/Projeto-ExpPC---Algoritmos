@@ -37,6 +37,13 @@ func _ready():
 	campo_vezes.mouse_filter = filtro
 	campo_vezes.get_line_edit().mouse_filter = filtro
 
+	# A caixa do número "segura" o mouse para poder ser clicada, e com isso
+	# bloqueava o soltar de blocos em cima dela. Aqui ela repassa o soltar
+	# para o REPITA, então a criança pode largar o bloco em qualquer parte dele.
+	# (Callable() vazio = o arrastar continua funcionando normalmente.)
+	campo_vezes.set_drag_forwarding(Callable(), _can_drop_data, _drop_data)
+	campo_vezes.get_line_edit().set_drag_forwarding(Callable(), _can_drop_data, _drop_data)
+
 	if not lista_interna.child_order_changed.is_connected(_atualizar_corpo):
 		lista_interna.child_order_changed.connect(_atualizar_corpo)
 	_atualizar_corpo()
